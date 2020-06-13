@@ -14,4 +14,4 @@ sender1.ConnectTo(receiver1);
 sender1.ConnectTo(filter).ConnectTo(receiver2);
 sender2.ConnectTo(filter);
 ```
-Often routes are pre-defined in the code to wire up components, but they can easily be created dynamically at runtime, because they allow full concurrent usage. So, while sending 
+Often routes are pre-defined in the code to wire up components, but they can easily also be created dynamically at runtime. They are fully **thread-safe**, so it is possible to restructure a route while sending messages from different threads over the same route.
