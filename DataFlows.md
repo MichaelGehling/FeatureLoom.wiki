@@ -4,12 +4,18 @@ DataFlow elements that can only send messages are called sources, elements that 
 In order to communicate via DataFlows, a route is defined from a source to a sink with an arbitrary amount of connectors in between. A route always starts with a source endpoint and ends with a sink endpoint.
 
 Because every source can connect to many sinks and one sink can be connected to many sources (n:m-connectivity), mulitple routes can share some of their used elements.
+
 `
 var sender = new Sender();
+
 var receiver1 = new Receiver();
+
 var receiver2 = new Receiver();
+
 var forwarder = new Forwarder();
+
 sender.ConnectoTo(receiver1);
+
 sender.ConnectoTo(forwarder).ConnectTo(receiver2);
 `
 
