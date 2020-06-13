@@ -10,8 +10,8 @@ var sender2 = new Sender();
 var receiver1 = new Receiver();
 var receiver2 = new Receiver();
 var filter = new Filter<string>(msg=>msg.StartsWith("Route2"));
-sender1.ConnectoTo(receiver1);
-sender1.ConnectoTo(filter).ConnectTo(receiver2);
+sender1.ConnectTo(receiver1);
+sender1.ConnectTo(filter).ConnectTo(receiver2);
 sender2.ConnectTo(filter);
 ```
 Often routes are pre-defined in the code to wire up components, but they can easily be created dynamically at runtime, because they allow full concurrent usage. So, while sending 
