@@ -14,4 +14,5 @@ sender1.ConnectTo(receiver1);
 sender1.ConnectTo(filter).ConnectTo(receiver2);
 sender2.ConnectTo(filter);
 ```
-Often routes are pre-defined in the code to wire up components, but they can easily also be created dynamically at runtime. All DataFlow elements are fully **thread-safe**, so it is totally possible to restructure a route while sending messages from different threads over the same route.
+Often routes are pre-defined in the code to wire up components, but they can also be created dynamically at runtime. All DataFlow elements are fully **thread-safe**, so it is totally possible to add connect or disconnect elements of a route while sending messages from different threads over the very same route.
+
