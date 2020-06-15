@@ -6,6 +6,7 @@ The DataFlows facet implements a concept to **unify communication** in a very fl
 * n:m-connectivity for flexible routing
 * thread-safety
 * auto-disconnection
+* sync and async sending and receiving
 * high performance
 * simple to use
 
