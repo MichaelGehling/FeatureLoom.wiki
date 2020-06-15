@@ -20,8 +20,8 @@ Because every source can connect to many sinks and one sink can be connected to 
 ```csharp
 var sender1 = new Sender();
 var sender2 = new Sender();
-var receiver1 = new Receiver();
-var receiver2 = new Receiver();
+var receiver1 = new QueueReceiver();
+var receiver2 = new QueueReceiver();
 var filter = new Filter<string>(msg=>msg.StartsWith("Route2"));
 sender1.ConnectTo(receiver1);
 sender1.ConnectTo(filter).ConnectTo(receiver2);
@@ -39,3 +39,6 @@ All DataFlow elements support equally **synchronous and asynchronous** programmi
 The FeatureFlowFramework already provides a large variety of predefined DataFlow elements, but it is also easy to implement custom DataFlow elements.
 
 ## Predefined DataFlow Elements
+### Simple Endpoints
+* **Sender**: Usually, the starting point of a route. Send a message using Send() or SendAsync().
+* **QueueReceiver<T>**: The most common type of receiver. Queues all messages in the incoming order. Receive the messages by using TryReceive(), TryReceiveAsync() or ReceiveAll().
