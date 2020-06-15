@@ -3,6 +3,8 @@ The facet DataFlows of the FeatureFlowFramework implements a concept to unify co
 DataFlow elements that can only send messages are called sources, elements that can only receive messages are called sinks. Connectors are combined DataFlow elements (sink and source) that can forward messages from one source to a sink.
 In order to communicate via DataFlows, a route is defined from a source to a sink with an arbitrary amount of connectors in between. A route always starts with a source endpoint and ends with a sink endpoint.
 
+**DataFlow messages can be anything**: object, struct or primitive type, you don't have to implement any interface or inherit from a special base type. Additionally, a route can transport all types of message types in parallel. That makes it extremly simple and flexible with minimal effort.
+
 Because every source can connect to many sinks and one sink can be connected to many sources (**n:m-connectivity**), mulitple routes can share some of their involved elements. The following example shows three routes from two different senders to two different receivers. One route directly connects sender1 with receiver1, while the other two routes start from different senders leading over the same filter connector to receiver2, but forwarding only messages that are strings that begin wit "Route2".
 ```
 var sender1 = new Sender();
