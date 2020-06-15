@@ -48,7 +48,7 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 * **`MessageTrigger`**: Is triggered on an incoming message. Allows waiting via IAsyncWaitHandle. Can be reset either manually, toggle on further messages, or be reset instantly for only interrupting the waiting.
 * **`ConditionalTrigger`**: On an incoming message, it is triggered if the trigger condition is met or reset if the reset condition is met. Allows waiting via IAsyncWaitHandle.
 ### Connectors
-* **`Forwarder`**: Simply forwards all incoming messages to the connected sinks.
-* **`ActiveForwarder`**: Queues incoming message and forwards them in one or more thread-pool-threads.
+* **`Forwarder`**: Simply forwards each incoming message to the connected sinks.
+* **`ActiveForwarder`**: Queues incoming messages and forwards them in one or more thread-pool-threads.
 * **`ActivePriorityForwarder`**: Queues incoming message in the order of priority and forwards them in one or more thread-pool-threads.
 * **`BufferingForwarder`**: Forwards all incoming messages, but also buffers them in a ring-buffer, to provide the message history to each newly connected sink.
