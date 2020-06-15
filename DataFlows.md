@@ -17,7 +17,7 @@ In order to communicate via DataFlows, a **route** is defined from a source to a
 **DataFlow messages can be anything**: object, struct or primitive type - you don't have to implement any interface or inherit from a special base type. In principle, any route can transport all types of message types in parallel. That makes usage of DataFlows extremly simple and flexible with minimal effort. Additionally, sending messages over a DataFlow route is very efficient - it costs only little more than a direct method call.
 
 Because every source can connect to many sinks and one sink can be connected to many sources (**n:m-connectivity**), mulitple routes can share some of their involved elements. The following example shows three routes from two different senders to two different receivers. One route directly connects sender1 with receiver1, while the other two routes start from different senders leading over the same filter connector to receiver2, but forwarding only messages that are strings that begin wit "Route2".
-```
+```csharp
 var sender1 = new Sender();
 var sender2 = new Sender();
 var receiver1 = new Receiver();
@@ -30,7 +30,7 @@ sender2.ConnectTo(filter);
 Often routes are pre-defined in the code to wire up components, but they can also be created dynamically at runtime. All DataFlow elements are fully **thread-safe**, so it is totally possible to add connect or disconnect elements of a route while sending messages from different threads over the very same route.
 
 Additionally, DataFlow sources provide an **auto-disconnection** feature, which is realized via the option to use a weak reference when connecting a sink. So when no other references to the target are left, it will not be kept alive from the DataFlow connection. This reduces the risk of memory leaks and the effort to actively manage all connections.
-```
+```csharp
 sender.ConnectTo(receiver, weakReference:true);
 ```
 All DataFlow elements support equally **synchronous and asynchronous** programming and even mixed usage.
