@@ -17,3 +17,5 @@ sender1.ConnectTo(filter).ConnectTo(receiver2);
 sender2.ConnectTo(filter);
 ```
 Often routes are pre-defined in the code to wire up components, but they can also be created dynamically at runtime. All DataFlow elements are fully **thread-safe**, so it is totally possible to add connect or disconnect elements of a route while sending messages from different threads over the very same route.
+
+Additionally, DataFlow sources provide an **auto-disconnection** feature. This is done via the option to use weak references when connecting to a sink, so the target doesn't need to be disconnected when it needs to be disposed. This reduces the risk of memory leaks and the effort to manually manage all connections.
