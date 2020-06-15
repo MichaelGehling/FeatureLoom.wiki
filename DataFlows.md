@@ -20,8 +20,8 @@ Because every source can connect to many sinks and one sink can be connected to 
 ```csharp
 var sender1 = new Sender();
 var sender2 = new Sender();
-var receiver1 = new QueueReceiver();
-var receiver2 = new QueueReceiver();
+var receiver1 = new QueueReceiver<string>();
+var receiver2 = new QueueReceiver<string>();
 var filter = new Filter<string>(msg=>msg.StartsWith("Route2"));
 sender1.ConnectTo(receiver1);
 sender1.ConnectTo(filter).ConnectTo(receiver2);
