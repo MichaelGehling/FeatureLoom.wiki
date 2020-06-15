@@ -1,7 +1,7 @@
 # DataFlows
 The DataFlows facet implements a concept to **unify communication** in a very flexible and performant way. It can equally be used within a component, to connect components or even remotely over different transport protocols.
 
-## Core features
+## Core Features
 * anything can be a message
 * n:m-connectivity for flexible routing
 * thread-safety
