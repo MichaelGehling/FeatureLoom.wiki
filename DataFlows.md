@@ -41,4 +41,9 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 ## Predefined DataFlow Elements
 ### Simple Endpoints
 * **`Sender`**: Usually, the starting point of a route. Send a message using `Send()` or `SendAsync()`.
-* **`QueueReceiver<T>`**: The most common type of receiver. Queues all messages in the incoming order. Receive the messages by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`.
+* **`QueueReceiver<T>`**: The most common type of receiver. Queues all messages in the incoming order. Receive the messages by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
+* **`PriorityQueueReceiver<T>`**: Queues all messages in the order of priority. Receive the messages by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
+* **`LatestMessageReceiver<T>`**: Keeps only the latest incoming message. Receive the message by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
+* **`PriorityMessageReceiver<T>`**: Keeps only one incoming message with the highest priority. Receive the message by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
+* **`MessageTrigger`**: Is triggered on an incoming message. Allows waiting via IAsyncWaitHandle. Can be reset either manually, toggle on further messages, or be reset instantly for only interrupting the waiting.
+* **`ConditionalTrigger`**: Is triggered or reset on an incoming message if it fulfills the trigger condition or the reset condition. Allows waiting via IAsyncWaitHandle.
