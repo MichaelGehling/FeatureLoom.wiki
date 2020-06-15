@@ -33,7 +33,7 @@ Additionally, DataFlow sources provide an **auto-disconnection** feature, which 
 ```
 sender.ConnectTo(receiver, weakReference:true);
 ```
-All DataFlow elements support equally synchronous and asynchronous programming and even mixed usage.
+All DataFlow elements support equally **synchronous and asynchronous** programming and even mixed usage.
 
 
 The FeatureFlowFramework already provides a large variety of predefined DataFlow elements, but it is also easy to implement custom DataFlow elements.
