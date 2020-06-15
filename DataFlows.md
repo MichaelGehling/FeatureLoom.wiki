@@ -40,5 +40,5 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 
 ## Predefined DataFlow Elements
 ### Simple Endpoints
-* **Sender**: Usually, the starting point of a route. Send a message using Send() or SendAsync().
-* **QueueReceiver<T>**: The most common type of receiver. Queues all messages in the incoming order. Receive the messages by using TryReceive(), TryReceiveAsync() or ReceiveAll().
+* **`Sender`**: Usually, the starting point of a route. Send a message using `Send()` or `SendAsync()`.
+* **`QueueReceiver<T>`**: The most common type of receiver. Queues all messages in the incoming order. Receive the messages by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`.
