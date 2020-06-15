@@ -47,3 +47,5 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 * **`PriorityMessageReceiver<T>`**: Keeps only one incoming message with the highest priority. Receive the message by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
 * **`MessageTrigger`**: Is triggered on an incoming message. Allows waiting via IAsyncWaitHandle. Can be reset either manually, toggle on further messages, or be reset instantly for only interrupting the waiting.
 * **`ConditionalTrigger`**: On an incoming message, it is triggered if the trigger condition is met or reset if the reset condition is met. Allows waiting via IAsyncWaitHandle.
+### Connectors
+* **`Forwarder`**: Simply forwards all incoming messages to the connected sinks.
