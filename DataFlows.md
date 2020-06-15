@@ -20,5 +20,5 @@ Often routes are pre-defined in the code to wire up components, but they can als
 
 Additionally, DataFlow sources provide an **auto-disconnection** feature, which is realized via the option to use a weak reference when connecting a sink. So when no other references to the target are left, it will not be kept alive from the DataFlow connection. This reduces the risk of memory leaks and the effort to actively manage all connections.
 ```
-sender1.ConnectTo(sender2, true);
+sender1.ConnectTo(sender2, weakReference:true);
 ```
