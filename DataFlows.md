@@ -1,5 +1,15 @@
+# DataFlows
 The DataFlows facet implements a concept to **unify communication** in a very flexible and performant way. It can equally be used within a component, to connect components or even remotely over different transport protocols.
 
+## Core features
+* anything can be a message
+* n:m-connectivity for flexible routing
+* thread-safety
+* auto-disconnection
+* high performance
+* simple to use
+
+## Descripton
 A DataFlow element sending messages is called **source**, an element receiving messages is called **sink**. **Connectors** are combined DataFlow elements (sink and source) that can forward messages from a source to a sink.
 In order to communicate via DataFlows, a **route** is defined from a source to a sink with an arbitrary amount of connectors in between. The first and last element of a route are called **endpoints**.
 
