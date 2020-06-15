@@ -52,3 +52,4 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 * **`ActiveForwarder`**: Queues incoming messages and forwards them to the connected sinks using one or more thread-pool-threads.
 * **`ActivePriorityForwarder<T>`**: Queues incoming message in the order of priority and forwards them to the connected sinks using one or more thread-pool-threads.
 * **`BufferingForwarder`**: Forwards all incoming messages, but also keeps them in a ring-buffer, to provide the message history to each newly connected sink.
+* **`Filter<T>`**: Forwards only messages that are of the specified type and, if defined, meets the condition. 
