@@ -33,6 +33,6 @@ Additionally, DataFlow sources provide an **auto-disconnection** feature, which 
 sender.ConnectTo(receiver, weakReference:true);
 ```
 
-The FeatureFlowFramework already provides a large variety of **[[predefined DataFlow elements]]**, but it is easily possible to also implement **[[custom DataFlow elements]]**.
+The FeatureFlowFramework already provides a large variety of predefined DataFlow elements, but it is also easy to implement custom DataFlow elements.
 
 ## Predefined DataFlow Elements
