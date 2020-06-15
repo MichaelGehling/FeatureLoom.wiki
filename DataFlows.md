@@ -46,4 +46,4 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 * **`LatestMessageReceiver<T>`**: Keeps only the latest incoming message. Receive the message by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
 * **`PriorityMessageReceiver<T>`**: Keeps only one incoming message with the highest priority. Receive the message by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
 * **`MessageTrigger`**: Is triggered on an incoming message. Allows waiting via IAsyncWaitHandle. Can be reset either manually, toggle on further messages, or be reset instantly for only interrupting the waiting.
-* **`ConditionalTrigger`**: Is triggered or reset on an incoming message if it fulfills the trigger condition or the reset condition. Allows waiting via IAsyncWaitHandle.
+* **`ConditionalTrigger`**: On an incoming message, it is triggered if the trigger condition is met or reset if the reset condition is met. Allows waiting via IAsyncWaitHandle.
