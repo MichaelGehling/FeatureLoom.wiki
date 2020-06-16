@@ -68,5 +68,5 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 * **`RpcCaller`**: Can call any method that was registered at a remote RpcCallee. A method can either be called asynchronously to wait for a response or it can be called synchronously and ignoring any response. Optionally the caller can also wait for multiple responses in case the call is sent to multiple callees in parallel.
 * **`StringRpcCallee`**: Can call any method that was registered at a remote RpcCallee via a string based API. The request message is send in a JSON encoded form. A method can either be called asynchronously to wait for a response or it can be called synchronously and ignoring any response. Optionally the caller can also wait for multiple responses in case the call is sent to multiple callees in parallel.
 ### DataFlow elements for testing
-* `**CountingForwarder**´: Forwards all messages while counting them. Can wait until a specific number of messages were forwarded.
+* `**CountingForwarder**`: Forwards all messages while counting them. Can wait until a specific number of messages were forwarded.
 * `**DelayingForwarder**`: Delays a message for a defined time before it is forwarded.
