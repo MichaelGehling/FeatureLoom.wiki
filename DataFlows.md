@@ -49,13 +49,13 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 * **`ConditionalTrigger`**: On an incoming message, it is triggered if the trigger condition is met or reset if the reset condition is met.
 ### Connectors
 * **`Forwarder`**: Simply forwards each incoming message to the connected sinks.
-* **`DeactivatableForwarder'**: Simply forwards incoming messages, but can be deactivated to stop forwarding. Optionally, the activation state can be based on a condition that is checked each time a message comes in.
+* **`DeactivatableForwarder`**: Simply forwards incoming messages, but can be deactivated to stop forwarding. Optionally, the activation state can be based on a condition that is checked each time a message comes in.
 * **`ActiveForwarder`**: Queues incoming messages and forwards them to the connected sinks using one or more thread-pool-threads.
 * **`ActivePriorityForwarder<T>`**: Queues incoming message in the order of priority and forwards them to the connected sinks using one or more thread-pool-threads.
 * **`BufferingForwarder`**: Forwards all incoming messages, but also keeps them in a ring-buffer, to provide the message history to each newly connected sink.
 * **`Filter<T>`**: Forwards only messages that are of the specified type and, optionally, meets a condition. If a message is filtered out, it can be received over an alternative interface.
 * **`DuplicateMessageSuppressor`**: Forwards all messages until a message is judged as a duplicate of a former message that was sent within a defined duration, then the duplicate message is dropped.
-* **`MessageConverter<I,O>'**: Converts a message from one type to another. If the message's type doesn't match the input type it is forwarded unchanged.
+* **`MessageConverter<I,O>`**: Converts a message from one type to another. If the message's type doesn't match the input type it is forwarded unchanged.
 * **`Splitter<T>`**: Converts a message into multiple other messages that can be of different types. If the message's type doesn't match the input type it is forwarded unchanged.
 * **`Selector<T>`**: Accepts an ordered list of options, each consisting of a DataFlow source with a condition. Messages are forwarded only to the first option where it meets it's condition. Optionally, the message can be forwarded to ALL options with a matching condition. A message that doesn't meet any condition is forwarded to an alternative exit.
 * **`Hub`**: Accepts a number of sockets, each being a sink and source. Messages send over one socket are forwarded to all other sockets of the hub, but not looped back to the sending socket.
