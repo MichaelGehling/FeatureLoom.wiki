@@ -39,17 +39,23 @@ All DataFlow elements support equally **synchronous and asynchronous** programmi
 The FeatureFlowFramework already provides a large variety of predefined DataFlow elements, but it is also easy to implement custom DataFlow elements.
 
 ## Predefined DataFlow Elements
-### Simple Endpoints
+### Basic Endpoints
 * **`Sender`**: Usually, the starting point of a route. Send a message using `Send()` or `SendAsync()`.
-* **`QueueReceiver<T>`**: The most common type of receiver. Queues all messages in the incoming order. Receive the messages by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
-* **`PriorityQueueReceiver<T>`**: Queues all messages in the order of priority. Receive the messages by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
-* **`LatestMessageReceiver<T>`**: Keeps only the latest incoming message. Receive the message by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
-* **`PriorityMessageReceiver<T>`**: Keeps only one incoming message with the highest priority. Receive the message by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`. Allows waiting via IAsyncWaitHandle.
-* **`MessageTrigger`**: Is triggered on an incoming message. Allows waiting via IAsyncWaitHandle. Can be reset either manually, toggle on further messages, or be reset instantly for only interrupting the waiting.
-* **`ConditionalTrigger`**: On an incoming message, it is triggered if the trigger condition is met or reset if the reset condition is met. Allows waiting via IAsyncWaitHandle.
+* **`QueueReceiver<T>`**: The most common type of receiver. Queues all messages in the incoming order. Receive the messages by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`.
+* **`PriorityQueueReceiver<T>`**: Queues all messages in the order of priority. Receive the messages by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`.
+* **`LatestMessageReceiver<T>`**: Keeps only the latest incoming message. Receive the message by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`.
+* **`PriorityMessageReceiver<T>`**: Keeps only one incoming message with the highest priority. Receive the message by using `TryReceive()`, `TryReceiveAsync()` or `ReceiveAll()`.
+* **`MessageTrigger`**: Is triggered on an incoming message. Can be reset either manually, toggle on further messages, or be reset instantly to only interrupt the waiting.
+* **`ConditionalTrigger`**: On an incoming message, it is triggered if the trigger condition is met or reset if the reset condition is met.
 ### Connectors
 * **`Forwarder`**: Simply forwards each incoming message to the connected sinks.
+* **`DeactivatableForwarder'**: Simply forwards incoming messages, but can be deactivated to stop forwarding. Optionally, the activation state can be based on a condition that is checked each time a message comes in.
 * **`ActiveForwarder`**: Queues incoming messages and forwards them to the connected sinks using one or more thread-pool-threads.
 * **`ActivePriorityForwarder<T>`**: Queues incoming message in the order of priority and forwards them to the connected sinks using one or more thread-pool-threads.
 * **`BufferingForwarder`**: Forwards all incoming messages, but also keeps them in a ring-buffer, to provide the message history to each newly connected sink.
-* **`Filter<T>`**: Forwards only messages that are of the specified type and, if defined, meets the condition. 
+* **`Filter<T>`**: Forwards only messages that are of the specified type and, optionally, meets a condition. If a message is filtered out, it can be received over an alternative interface.
+* **`DuplicateMessageSuppressor`**: Forwards all messages until a message is judged as a duplicate of a former message that was sent within a defined duration, then the duplicate message is dropped.
+* **`MessageConverter<I,O>'**: Converts a message from one type to another. If the message's type doesn't match the input type it is forwarded unchanged.
+* **`Splitter<T>`**: Converts a message into multiple other messages that can be of different types. If the message's type doesn't match the input type it is forwarded unchanged.
+* **`Selector<T>`**: Accepts an ordered list of options, each consisting of a DataFlow source with a condition. Messages are forwarded only to the first option where it meets it's condition. Optionally, the message can be forwarded to ALL options with a matching condition. A message that doesn't meet any condition is forwarded to an alternative exit.
+* **`Hub`**: Accepts a number of sockets, each being a sink and source. Messages send over one socket are forwarded to all other sockets of the hub, but not looped back to the sending socket.
