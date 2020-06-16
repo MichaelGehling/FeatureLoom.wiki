@@ -70,3 +70,7 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 ### DataFlow elements for testing
 * **`CountingForwarder`**: Forwards all messages while counting them. Can wait until a specific number of messages were forwarded.
 * **`DelayingForwarder`**: Delays a message for a defined time before it is forwarded.
+### Web Adapters
+* **`HttpServerFetchProvider`**: An DataFlow endpoint that serializes incoming messages and keeps them in a ringbuffer to provide them in the webserver. Multiple messages can be fetched with a HTTP-GET-Request using a consecutively numbering. Allows also for long-polling.
+* **`HttpServerReceiver`**: Takes messages send via HTTP-POST-Request to the webserver, deserializes and forwards them to connected DataFlow sinks.
+* **`HttpServerRpcAdapter`**: Takes RPC commands in a string-format (see StringRpcCaller) send via HTTP-POST-Request to the webserver and forwards them to connected RpcCallee elements. The RPC-Responses are returned as JSON-strings via HTTP-Results to the client.
