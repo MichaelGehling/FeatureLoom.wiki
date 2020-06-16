@@ -59,6 +59,9 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 * **`Splitter<T>`**: Converts a message into multiple other messages that can be of different types. If the message's type doesn't match the input type it is forwarded unchanged.
 * **`Selector<T>`**: Accepts an ordered list of options, each consisting of a DataFlow source with a condition. Messages are forwarded only to the first option where it meets it's condition. Optionally, the message can be forwarded to ALL options with a matching condition. A message that doesn't meet any condition is forwarded to an alternative exit.
 * **`Hub`**: Accepts a number of sockets, each being a sink and source. Messages send over one socket are forwarded to all other sockets of the hub, but not looped back to the sending socket.
+### DataFlow elements for testing
+* **`CountingForwarder`**: Forwards all messages while counting them. Can wait until a specific number of messages were forwarded.
+* **`DelayingForwarder`**: Delays a message for a defined time before it is forwarded.
 ### TCP Endpoints
 * **`TCPServerEndpoint`**: Sets up a TCP/IP server waiting for clients to connect. Supports TLS for server authentication and encryption. Messages forwarded to the TCPServerEndpoint are serialized and send to the connected TCP clients. Messages received from connected TCP clients are deserialized and forwarded to the connected DataFlow sinks.
 * **`TCPClientEndpoint`**: (Re-)connects automatically to the configured TCP/IP server. Supports TLS for server authentication and encryption. Messages forwarded to the TCPClientEndpoint are serialized and send to the connected TCP server. Messages received from connected TCP server are deserialized and forwarded to the connected DataFlow sinks.
@@ -67,9 +70,6 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 * **`QueuingRpcCallee`**: Can register multiple methods that can be called remotely via their specified name. When the RpcRequest message arrives it is queued. Queued requests can then be executed in the context of the callee successively and the results are send back to their callers. Accepts RpcRequest objects and JSON encoded RpcRequest.
 * **`RpcCaller`**: Can call any method that was registered at a remote RpcCallee. A method can either be called asynchronously to wait for a response or it can be called synchronously and ignoring any response. Optionally the caller can also wait for multiple responses in case the call is sent to multiple callees in parallel.
 * **`StringRpcCaller`**: Can call any method that was registered at a remote RpcCallee via a string based API. The request message is send in a JSON encoded form. A method can either be called asynchronously to wait for a response or it can be called synchronously and ignoring any response. Optionally the caller can also wait for multiple responses in case the call is sent to multiple callees in parallel.
-### DataFlow elements for testing
-* **`CountingForwarder`**: Forwards all messages while counting them. Can wait until a specific number of messages were forwarded.
-* **`DelayingForwarder`**: Delays a message for a defined time before it is forwarded.
 ### Web Adapters
 * **`HttpServerFetchProvider`**: An DataFlow endpoint that serializes incoming messages and keeps them in a ringbuffer to provide them in the webserver. Multiple messages can be fetched with a HTTP-GET-Request using a consecutively numbering. Allows also for long-polling.
 * **`HttpServerReceiver`**: Takes messages send via HTTP-POST-Request to the webserver, deserializes and forwards them to connected DataFlow sinks.
