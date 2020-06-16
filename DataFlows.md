@@ -59,9 +59,10 @@ The FeatureFlowFramework already provides a large variety of predefined DataFlow
 * **`Splitter<T>`**: Converts a message into multiple other messages that can be of different types. If the message's type doesn't match the input type it is forwarded unchanged.
 * **`Selector<T>`**: Accepts an ordered list of options, each consisting of a DataFlow source with a condition. Messages are forwarded only to the first option where it meets it's condition. Optionally, the message can be forwarded to ALL options with a matching condition. A message that doesn't meet any condition is forwarded to an alternative exit.
 * **`Hub`**: Accepts a number of sockets, each being a sink and source. Messages send over one socket are forwarded to all other sockets of the hub, but not looped back to the sending socket.
-### DataFlow elements for testing
+### Test and Diagnostic
 * **`CountingForwarder`**: Forwards all messages while counting them. Can wait until a specific number of messages were forwarded.
 * **`DelayingForwarder`**: Delays a message for a defined time before it is forwarded.
+* **`DataFlowProbe<T1,T2>`**: Creates statistics about the appearance of specific messages on basis of time-slices. Can also buffer timestamps and message data in a ring buffer.
 ### TCP Endpoints
 * **`TCPServerEndpoint`**: Sets up a TCP/IP server waiting for clients to connect. Supports TLS for server authentication and encryption. Messages forwarded to the TCPServerEndpoint are serialized and send to the connected TCP clients. Messages received from connected TCP clients are deserialized and forwarded to the connected DataFlow sinks.
 * **`TCPClientEndpoint`**: (Re-)connects automatically to the configured TCP/IP server. Supports TLS for server authentication and encryption. Messages forwarded to the TCPClientEndpoint are serialized and send to the connected TCP server. Messages received from connected TCP server are deserialized and forwarded to the connected DataFlow sinks.
