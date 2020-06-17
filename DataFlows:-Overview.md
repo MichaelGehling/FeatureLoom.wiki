@@ -9,6 +9,7 @@ The DataFlows facet implements a concept to **unify communication** in a very fl
 * sync and async sending and receiving
 * high performance
 * simple to use
+* [many predefined connectors and endpoints](#Predefined-DataFlow-Elements)
 
 ## Descripton
 A DataFlow element sending messages is called **source**, an element receiving messages is called **sink**. **Connectors** are combined DataFlow elements (sink and source) that can forward messages from a source to a sink.
