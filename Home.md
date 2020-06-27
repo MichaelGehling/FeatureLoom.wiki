@@ -6,7 +6,7 @@ F3 can be used in many contexts like client, server and mobile applications for 
 
 F3 is subdivided into **four facets**:
 * **[[DataFlows|DataFlows: Overview]]**: Implements a concept to unify communication in a very flexible and performant way.
-* **Workflows**: Allows implementation of business logic based on a state machine driven approach.
+* **[[Workflows|Workflows: Overview]]**: Allows implementation of business logic based on a state machine driven approach.
 * **Services**: A collection of common central service components addressing various aspects.
 * **Helpers**: A collection of common tool and extension classes addressing various aspects.
 
