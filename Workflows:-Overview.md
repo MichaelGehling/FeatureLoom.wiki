@@ -8,7 +8,7 @@ The Workflows facet provides features to implement business logic by using a seq
 * For short- and long-living workflows
 * Parallel execution of many workflow-instances <br>(even in single thread environments like WinForms)
 * Flexible waiting points
-* Execution hooks via [[DataFlows|DataFlows: Overview]]
+* Execution hooks via [[DataFlows|DataFlows: Overview]] for testing, tracing and so on
 * Pausable and resumable
 * Serialization of workflow context
 * Self-documenting
