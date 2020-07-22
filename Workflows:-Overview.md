@@ -3,7 +3,7 @@ The Workflows facet provides features to implement business logic by using a seq
 
 ## Core Features
 * Businesslogic structured as state machines
-* High performance and memory efficient
+* High performance and memory efficiency
 * Sync and async execution possible
 * For short- and long-living workflows
 * Parallel execution of workflow-instances
