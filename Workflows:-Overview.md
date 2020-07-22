@@ -20,7 +20,7 @@ The state machine of a workflow is always a singleton, so when multiple instance
 
 A Workflow is executed within a **workflow runner** that executes the workflow step-by-step. Each workflow runner can run many workflows in parallel. The FeatureFlowFramework provides several different [[workflow runners|Workflow Runners]], e.g. for asynchronous or synchronous execution and it is also possible to add custom runners if needed. A workflow can be started without a specific runner, then an async default-runner is used.
 
-Workflows offer an **execution hook** mechanism, triggering [[events|ExecutionInfoEvents]] via a [[DataFlow|DataFlows: Overview]]-connection at several points in the execution process (e.g. WorkflowFinished, StepFailed, BeginWaiting, ...). It is even possible to send custom events via this interface. That offers great possibilities e.g. for testing, execution tracing, statistics or to trigger external reactions on specific workflow events.
+Workflows offer an **execution hook** mechanism, triggering [[events|ExecutionInfoEvents]] via a [[DataFlow|DataFlows: Overview]]-connection at several points in the execution process (e.g. WorkflowFinished, StepFailed, BeginWaiting, ...). It is even possible to send custom events via this interface. That offers great possibilities e.g. for **testing**, execution **tracing**, **statistics** or to trigger external reactions on specific workflow events.
 
 ## How To
 
