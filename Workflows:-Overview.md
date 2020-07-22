@@ -6,6 +6,7 @@ The Workflows facet provides features to implement business logic by using a seq
 * High performance and memory efficient
 * Sync and async execution possible
 * For short- and long-living workflows
+* Parallel execution of workflow-instances
 * Flexible waiting points
 * Execution hooks via [[DataFlows|DataFlows: Overview]]
 * Pausable and resumable
