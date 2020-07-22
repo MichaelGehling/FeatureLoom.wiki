@@ -4,7 +4,7 @@ The Workflows facet provides features to implement business logic by using a seq
 ## Core Features
 * Businesslogic structured as state machines
 * High performance and memory efficiency
-* Sync and async execution
+* Workflow runners allow for sync and async execution
 * For short- and long-living workflows
 * Parallel execution of many workflow-instances <br>(even in single thread environments like WinForms)
 * Flexible waiting points
@@ -18,9 +18,11 @@ A workflow state machine is build from one or more **states**. In contrast to a 
 
 The state machine of a workflow is always a singleton, so when multiple instances of a workflow exist they share the same instance of the state machine. Keeping a workflow running that is waiting for an event has basically no overhead (no blocking threads). That makes instantiation of workflows extremely **performant** and **economical** - it is totally feasible to run many very **short-living** workflows as well as using many of them in parallel for very **long-living** processes. That is also assisted by the fact that they support **pausing and resuming** and the possibilty of making them durable with just little effort by storing them in serialized form.
 
-The Statemachine is defined as a class derived from the class `StateMachine<T>` where T is the context class that must implement the interface IStatemachineContext. In case of a workflow the context is the respective Workflow class itself, which must be derived from the class `Workflow<T>` where T must be a Statemachine, so both classes, the concrete workflow-class and the concrete statemachine-class, reference each other as their generic type. Additionally, the statemachine-class should be defined inside the workflow-class to gain access to the private members of the workflow aka the context.
+A Workflow is executed within a **workflow runner** that executes the workflow step-by-step. Each workflow runner can run many workflows in parallel. The FeatureFlowFramework provides several different [[workflow runners|Workflow Runners]], e.g. for asynchronous or synchronous execution and it is also possible to add custom runners if needed. A workflow can be started without a specific runner, then an async default-runner is used.
 
-That might sound quite confusing, but an example will make it clear:
+Workflows offer an **execution hook** mechanism, triggering [[events|ExecutionInfoEvents]] via a [[DataFlow|DataFlows: Overview]]-connection at several points in the execution process (e.g. WorkflowFinished, StepFailed, BeginWaiting, ...). It is even possible to send custom events via this interface. That offers great possibilities e.g. for execution tracing, statistics or to trigger external reactions on specific workflow events.
+
+## How To
 
 ```csharp
 public class MyWorkflow : Workflow<MyWorkflow.MyStateMachine>
