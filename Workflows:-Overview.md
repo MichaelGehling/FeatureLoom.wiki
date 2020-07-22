@@ -27,7 +27,7 @@ Workflows offer an **execution hook** mechanism, triggering [[events|ExecutionIn
 ```csharp
 public class MyWorkflow : Workflow<MyWorkflow.MyStateMachine>
 {
-    // Put here all the data of the workflow as members
+    // Put here all the members of the workflow context
 
     public class MyStateMachine : StateMachine<MyWorkflow>
     {
