@@ -1,10 +1,18 @@
+A very simple hangman-like game for two players. The first enters a word and the second must guess it by trying characters. The number of wrong characters is counted.
+
 ```csharp
 using System;
 using System.Collections.Generic;
 using FeatureFlowFramework.Workflows;
 
-namespace Playground
+namespace GuessTheWordGame
 {
+    static void Main()
+    {
+        var guessTheWord = new GuessTheWord();
+        guessTheWord.Run();
+    }
+
     public class GuessTheWord : Workflow<GuessTheWord.StateMachine>
     {
         string theWord;
