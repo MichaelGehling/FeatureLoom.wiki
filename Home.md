@@ -10,3 +10,13 @@ F3 is subdivided into **four facets**:
 * **Services**: A collection of common central service components addressing various aspects.
 * **Helpers**: A collection of common tool and extension classes addressing various aspects.
 
+## Core Goals
+* Scalability
+* Performance
+* Configurability
+* Modularity
+* Iterative development
+* Minimum dependencies
+* ...
+
+
